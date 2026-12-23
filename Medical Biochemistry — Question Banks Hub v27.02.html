@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Biochemistry — Question Banks Hub v27.02</title>
+<style>
+  :root {
+    --bg: #f8f6f1;
+    --bg-elev: rgba(255, 255, 255, 0.88);
+    --bg-soft: #f1ede4;
+    --border: #e2dbcd;
+    --border-strong: #cfc6b2;
+    --text: #1c241f;
+    --text-muted: #5a655d;
+    --text-soft: #78827a;
+    --emerald-900: #14532d;
+    --emerald-800: #166534;
+    --emerald-700: #15803d;
+    --emerald-600: #16a34a;
+    --emerald-100: #dcfce7;
+    --emerald-50: #effaf3;
+    --amber-700: #b45309;
+    --amber-100: #fef3c7;
+    --crimson-700: #b91c1c;
+    --crimson-100: #fee2e2;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 2px 8px rgba(20, 40, 28, 0.06);
+    --shadow-md: 0 12px 30px rgba(20, 40, 28, 0.10);
+    --font-sans: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0a0f0c;
+    --bg-elev: rgba(18, 26, 21, 0.82);
+    --bg-soft: #18231c;
+    --border: rgba(167, 243, 208, 0.12);
+    --border-strong: rgba(167, 243, 208, 0.24);
+    --text: #f1f5f2;
+    --text-muted: #b6c4ba;
+    --text-soft: #7f9185;
+    --emerald-900: #ecfdf5;
+    --emerald-800: #6ee7b7;
+    --emerald-700: #34d399;
+    --emerald-600: #10b981;
+    --emerald-100: rgba(16, 185, 129, 0.18);
+    --emerald-50: rgba(16, 185, 129, 0.09);
+    --amber-700: #fcd34d;
+    --amber-100: rgba(245, 158, 11, 0.16);
+    --crimson-700: #fda4af;
+    --crimson-100: rgba(244, 63, 94, 0.18);
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.50);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.55;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.10), transparent 36%),
+      radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.08), transparent 34%);
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .top-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .top-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .ver-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--emerald-100);
+    color: var(--emerald-700);
+    border: 1px solid var(--border-strong);
+    direction: ltr;
+  }
+
+  .theme-btn {
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-soft);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .theme-btn:hover {
+    border-color: var(--emerald-600);
+    transform: translateY(-1px);
+  }
+
+  .container {
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 36px 20px 48px;
+    flex: 1;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0d2b1d 0%, #113b27 65%, #164830 100%);
+    color: #f1f5f2;
+    border: 1px solid rgba(52, 211, 153, 0.24);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fcd34d;
+    text-transform: uppercase;
+    direction: ltr;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.5rem, 3vw, 2.05rem);
+    line-height: 1.25;
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+
+  .hero p {
+    color: #c7d9ce;
+    font-size: 0.96rem;
+    max-width: 640px;
+    margin-bottom: 22px;
+  }
+
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .stat-pill {
+    background: rgba(10, 15, 12, 0.34);
+    border: 1px solid rgba(167, 243, 208, 0.20);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+    color: #ecfdf5;
+    font-weight: 600;
+  }
+
+  .stat-pill strong {
+    color: #6ee7b7;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-elev);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--emerald-600);
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--emerald-100);
+    color: var(--emerald-700);
+    border: 1px solid var(--border-strong);
+    direction: ltr;
+  }
+
+  .tag.amber {
+    background: var(--amber-100);
+    color: var(--amber-700);
+  }
+
+  .ch-count {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .card-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .progress-wrap {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .progress-meta .mistake-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--crimson-100);
+    color: var(--crimson-700);
+  }
+
+  .bar {
+    height: 7px;
+    width: 100%;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--emerald-600), var(--emerald-700));
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .open-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--emerald-700);
+  }
+
+  .open-row .arrow {
+    transition: transform 0.2s ease;
+    display: inline-block;
+  }
+
+  .card:hover .open-row .arrow {
+    transform: translateX(-4px);
+  }
+
+  .footer-note {
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px 28px;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding: 24px 20px;
+    }
+    .container {
+      padding: 22px 14px 36px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-inner">
+    <div class="top-brand">
+      <span>منصة بنوك الأسئلة</span>
+      <span class="ver-badge">v27.02</span>
+    </div>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="تبديل المظهر">
+      <span id="themeIcon">☀️</span>
+      <span id="themeLabel">فاتح</span>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="hero-eyebrow">Medical Biochemistry Hub</span>
+    <h1>بنوك أسئلة البايوكيمستري</h1>
+    <p>اختار المنصة وابدأ المذاكرة أو الامتحان فورًا. تقدمك وخزنة الأخطاء وتقييم الثقة بيتحفظوا تلقائيًا في متصفحك لكل منصة لوحدها.</p>
+    <div class="stats-row">
+      <span class="stat-pill"><strong>3</strong> منصات</span>
+      <span class="stat-pill"><strong>584</strong> سؤال</span>
+      <span class="stat-pill"><strong>13</strong> شابتر</span>
+      <span class="stat-pill" id="totalProgressPill"><strong>0</strong> سؤال محلول</span>
+    </div>
+  </section>
+
+  <section class="grid" id="banksGrid">
+    <a class="card" href="./mem.html" data-key="medical_biochem_mem_v2701" data-total="296">
+      <div class="card-top">
+        <span class="tag">M.E.M</span>
+        <span class="ch-count">6 شباتر · 296 سؤال</span>
+      </div>
+      <div class="card-title">Medical Biochemistry (M.E.M)</div>
+      <div class="card-sub">بنك أسئلة البايوكيمستري الكامل — شامل الشروحات، خزنة الأخطاء، ووضع الامتحان.</div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="prog-text">لسه ما بدأتش</span>
+          <span class="mistake-badge" hidden></span>
+        </div>
+        <div class="bar"><div class="bar-fill"></div></div>
+        <div class="open-row">
+          <span>فتح المنصة</span>
+          <span class="arrow">←</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="./trace.html" data-key="medical_biochem_cp_tmp_team_trace_v2701" data-total="260">
+      <div class="card-top">
+        <span class="tag">TRACE</span>
+        <span class="ch-count">6 شباتر · 260 سؤال</span>
+      </div>
+      <div class="card-title">Medical Biochemistry (Trace)</div>
+      <div class="card-sub">بنك أسئلة Trace مع فلاتر المصادر، تقييم الثقة، وتجميع الأخطاء التلقائي.</div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="prog-text">لسه ما بدأتش</span>
+          <span class="mistake-badge" hidden></span>
+        </div>
+        <div class="bar"><div class="bar-fill"></div></div>
+        <div class="open-row">
+          <span>فتح المنصة</span>
+          <span class="arrow">←</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="./lipids.html" data-key="premium_lipids_mcqs_v2701_state" data-total="28">
+      <div class="card-top">
+        <span class="tag amber">LIPIDS</span>
+        <span class="ch-count">شابتر واحد · 28 سؤال</span>
+      </div>
+      <div class="card-title">Premium Lipids MCQs</div>
+      <div class="card-sub">مراجعة مركزة لأسئلة الليبيدز بصيغة MCQ جاهزة للمذاكرة السريعة أو الامتحان.</div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span class="prog-text">لسه ما بدأتش</span>
+          <span class="mistake-badge" hidden></span>
+        </div>
+        <div class="bar"><div class="bar-fill"></div></div>
+        <div class="open-row">
+          <span>فتح المنصة</span>
+          <span class="arrow">←</span>
+        </div>
+      </div>
+    </a>
+  </section>
+</main>
+
+<footer class="footer-note">
+  إصدار <strong>v27.02</strong> النظيف · الحفظ يتم محليًا داخل متصفحك لكل مستخدم بشكل مستقل
+</footer>
+
+<script>
+(function () {
+  var THEME_KEY = "biochem_hub_theme";
+  var root = document.documentElement;
+  var toggleBtn = document.getElementById("themeToggle");
+  var iconEl = document.getElementById("themeIcon");
+  var labelEl = document.getElementById("themeLabel");
+
+  function applyTheme(theme) {
+    var mode = theme === "light" ? "light" : "dark";
+    root.setAttribute("data-theme", mode);
+    if (mode === "dark") {
+      iconEl.textContent = "☀️";
+      labelEl.textContent = "فاتح";
+    } else {
+      iconEl.textContent = "🌙";
+      labelEl.textContent = "داكن";
+    }
+    try {
+      localStorage.setItem(THEME_KEY, mode);
+    } catch (e) {}
+  }
+
+  var savedTheme = "dark";
+  try {
+    var stored = localStorage.getItem(THEME_KEY);
+    if (stored === "light" || stored === "dark") savedTheme = stored;
+  } catch (e) {}
+  applyTheme(savedTheme);
+
+  toggleBtn.addEventListener("click", function () {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  function readBankStats(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return { answered: 0, mistakes: 0 };
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object") return { answered: 0, mistakes: 0 };
+      var answeredCount = 0;
+      if (data.answers && typeof data.answers === "object") {
+        answeredCount = Object.keys(data.answers).length;
+      } else if (data.answered && typeof data.answered === "object") {
+        answeredCount = Object.keys(data.answered).length;
+      } else if (data.progress && typeof data.progress === "object") {
+        answeredCount = Object.keys(data.progress).length;
+      }
+      var mistakeCount = 0;
+      if (Array.isArray(data.mistakes)) {
+        mistakeCount = data.mistakes.length;
+      } else if (data.mistakes && typeof data.mistakes === "object") {
+        mistakeCount = Object.keys(data.mistakes).length;
+      }
+      return { answered: answeredCount, mistakes: mistakeCount };
+    } catch (e) {
+      return { answered: 0, mistakes: 0 };
+    }
+  }
+
+  var cards = document.querySelectorAll(".card[data-key]");
+  var totalAnswered = 0;
+
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var key = card.getAttribute("data-key");
+    var total = parseInt(card.getAttribute("data-total"), 10) || 1;
+    var stats = readBankStats(key);
+    var shownAnswered = Math.min(stats.answered, total);
+    totalAnswered += shownAnswered;
+
+    var pct = Math.round((shownAnswered / total) * 100);
+    var progText = card.querySelector(".prog-text");
+    var barFill = card.querySelector(".bar-fill");
+    var mistakeBadge = card.querySelector(".mistake-badge");
+
+    if (shownAnswered > 0) {
+      progText.textContent = "تم حل " + shownAnswered + " من " + total + " (" + pct + "%)";
+      barFill.style.width = pct + "%";
+    } else {
+      progText.textContent = "لسه ما بدأتش";
+      barFill.style.width = "0%";
+    }
+
+    if (stats.mistakes > 0) {
+      mistakeBadge.hidden = false;
+      mistakeBadge.textContent = stats.mistakes + " خطأ";
+    }
+  }
+
+  var totalPill = document.getElementById("totalProgressPill");
+  if (totalPill) {
+    totalPill.innerHTML = "<strong>" + totalAnswered + "</strong> سؤال محلول";
+  }
+})();
+</script>
+</body>
+</html>
